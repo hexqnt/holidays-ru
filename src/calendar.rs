@@ -146,7 +146,11 @@ pub mod regions {
         "Республика Северная Осетия - Алания."
     );
     region_marker!(Tatarstan, tatarstan, "Республика Татарстан.");
-    region_marker!(Tuva, tuva, "Республика Тыва.");
+    region_marker!(
+        Tuva,
+        tuva,
+        "Республика Тыва. На 2027 год подтверждённые региональные даты возвращаются как `Resolved::Fact`. Для остальных дат возвращается `Resolved::Predict`, пока в календарь не внесена дата Наадыма."
+    );
     region_marker!(Chechnya, chechnya, "Чеченская Республика.");
     region_marker!(Chuvashia, chuvashia, "Чувашская Республика - Чувашия.");
     region_marker!(ZabaykalskyKrai, zabaykalsky_krai, "Забайкальский край.");
@@ -158,4 +162,5 @@ pub mod regions {
     region_marker!(OmskOblast, omsk_oblast, "Омская область.");
     region_marker!(PenzaOblast, penza_oblast, "Пензенская область.");
     region_marker!(SaratovOblast, saratov_oblast, "Саратовская область.");
+    region_marker!(TambovOblast, tambov_oblast, "Тамбовская область.");
 }

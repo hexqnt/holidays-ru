@@ -120,12 +120,14 @@ pub(crate) fn flags_from_regional_year_fact(fact: &YearFact, date: RawDate) -> D
 
     let holiday = fact.holidays.contains(month, day);
     let extra_day_off = fact.extra_days_off.contains(month, day);
+    let working_day_override = fact.working_days.contains(month, day);
     let short_day = fact.short_days.contains(month, day);
     let transferred = fact.transferred_days.contains(month, day);
 
     DayFlags::EMPTY
         .with_if(holiday, DayFlags::HOLIDAY)
         .with_if(holiday || extra_day_off, DayFlags::DAY_OFF)
+        .with_if(working_day_override, DayFlags::WORKING_DAY)
         .with_if(short_day, DayFlags::SHORT_DAY)
         .with_if(transferred, DayFlags::TRANSFERRED)
 }

@@ -1,8 +1,6 @@
-use crate::Resolved;
-use crate::data::YearFact;
+use crate::data::{YearFact, flags_from_regional_year_fact, months};
 use crate::raw_date::RawDate;
-
-use crate::data::months;
+use crate::{DayFlags, Resolved};
 
 /// Первый год, для которого есть региональные данные: Республика Тыва.
 pub(crate) const FIRST_YEAR: i32 = 1999;
@@ -407,6 +405,28 @@ pub(crate) const Y2026: YearFact = YearFact {
     transferred_days: months! {},
 };
 
+/// Подтверждённые региональные даты Тывы на 2027 год. Дата Наадыма устанавливается отдельно.
+const Y2027: YearFact = YearFact {
+    holidays: months! {
+        // Постановление Верховного Хурала от 25.11.2026 N 946 ПВХ-IV: Шагаа.
+        Feb: [7],
+        // Закон Республики Тыва от 12.02.1999 N 143: День Конституции и День Республики.
+        May: [6],
+        Aug: [15],
+    },
+    extra_days_off: months! {
+        Feb: [8],
+        // Статья 1 Закона Республики Тыва N 143: перенос с воскресенья 15 августа.
+        Aug: [16],
+    },
+    working_days: months! {},
+    short_days: months! { May: [5] },
+    transferred_days: months! {
+        Feb: [7, 8],
+        Aug: [15, 16],
+    },
+};
+
 static YEARS: [YearFact; 28] = [
     Y1999, Y2000, Y2001, Y2002, Y2003, Y2004, Y2005, Y2006, Y2007, Y2008, Y2009, Y2010, Y2011,
     Y2012, Y2013, Y2014, Y2015, Y2016, Y2017, Y2018, Y2019, Y2020, Y2021, Y2022, Y2023, Y2024,
@@ -428,6 +448,15 @@ static PREDICT: YearFact = YearFact {
 };
 
 #[inline]
-pub(crate) fn flags(date: RawDate) -> Resolved<crate::DayFlags> {
+pub(crate) fn flags(date: RawDate) -> Resolved<DayFlags> {
+    if date.year == 2027 {
+        let flags = flags_from_regional_year_fact(&Y2027, date);
+        return if flags == DayFlags::EMPTY {
+            Resolved::Predict(flags)
+        } else {
+            Resolved::Fact(flags)
+        };
+    }
+
     super::resolve(date, FIRST_YEAR, &YEARS, &PREDICT)
 }

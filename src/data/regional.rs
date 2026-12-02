@@ -29,6 +29,7 @@ pub(crate) mod omsk_oblast;
 pub(crate) mod penza_oblast;
 pub(crate) mod saratov_oblast;
 pub(crate) mod stavropol_krai;
+pub(crate) mod tambov_oblast;
 pub(crate) mod tatarstan;
 pub(crate) mod tuva;
 pub(crate) mod zabaykalsky_krai;

@@ -88,15 +88,17 @@ impl DayFlags {
 
     /// Объединяет полный календарь с overlay-календарём.
     ///
-    /// Если overlay помечает дату как нерабочую, флаги
-    /// [`WORKING_DAY`](Self::WORKING_DAY) и [`SHORT_DAY`](Self::SHORT_DAY)
-    /// из базового календаря снимаются.
+    /// Региональный рабочий день снимает флаг выходного, если ни один календарь не объявляет дату праздником и overlay не помечает её выходным. В полном календаре сокращённым может быть только рабочий день. Флаг дня недели сохраняется.
     #[inline]
     #[must_use]
     pub const fn with_overlay(self, overlay: Self) -> Self {
         let mut bits = self.0 | overlay.0;
 
-        if overlay.is_day_off() {
+        if overlay.is_working_day() && !overlay.is_day_off() && !self.is_holiday() {
+            bits &= !Self::DAY_OFF.0;
+        }
+
+        if bits & Self::DAY_OFF.0 != 0 {
             bits &= !(Self::WORKING_DAY.0 | Self::SHORT_DAY.0);
         }
 
@@ -584,6 +586,12 @@ mod algebra_tests {
         assert!(combined.is_holiday());
         assert!(!combined.is_working_day());
         assert!(!combined.is_short_day());
+    }
+
+    #[test]
+    fn federal_day_off_clears_regional_short_day() {
+        let federal = DayFlags::DAY_OFF.with(DayFlags::TRANSFERRED);
+        assert_eq!(federal.with_overlay(DayFlags::SHORT_DAY), federal);
     }
 
     #[test]

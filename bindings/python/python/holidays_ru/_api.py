@@ -45,6 +45,7 @@ class Region(StrEnum):
     OMSK_OBLAST = "omsk_oblast"
     PENZA_OBLAST = "penza_oblast"
     SARATOV_OBLAST = "saratov_oblast"
+    TAMBOV_OBLAST = "tambov_oblast"
 
 
 class WorkWeek(IntEnum):

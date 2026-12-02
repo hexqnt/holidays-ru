@@ -478,10 +478,15 @@ pub(crate) const Y2026: YearFact = YearFact {
         // Закон Республики Адыгея от 14.02.1995 N 168-1: День образования Республики Адыгея.
         Oct: [5],
     },
-    extra_days_off: months! {},
-    working_days: months! {},
-    short_days: months! {},
-    transferred_days: months! {},
+    // Указ Главы Республики Адыгея от 13.10.2025 N 117: перенос с субботы 25 апреля на понедельник 20 апреля.
+    extra_days_off: months! { Apr: [20] },
+    working_days: months! { Apr: [25] },
+    short_days: months! {
+        Mar: [19],
+        Apr: [25],
+        May: [26],
+    },
+    transferred_days: months! { Apr: [20, 25] },
 };
 
 /// Региональный overlay-календарь: Республика Адыгея, 2027 год.
@@ -494,11 +499,18 @@ pub(crate) const Y2027: YearFact = YearFact {
         // Закон Республики Адыгея от 14.02.1995 N 168-1: День образования Республики Адыгея.
         Oct: [5],
     },
-    // Статья 112 ТК РФ: перенос с воскресенья 16 мая на понедельник 17 мая.
-    extra_days_off: months! { May: [17] },
-    working_days: months! {},
-    short_days: months! {},
-    transferred_days: months! { May: [16, 17] },
+    extra_days_off: months! {
+        // Статья 112 ТК РФ: перенос с воскресенья 16 мая.
+        May: [17],
+        // Указ Главы Республики Адыгея от 24.11.2026 N 168: перенос с субботы 2 октября.
+        Oct: [4],
+    },
+    working_days: months! { Oct: [2] },
+    short_days: months! { Oct: [2] },
+    transferred_days: months! {
+        May: [16, 17],
+        Oct: [2, 4],
+    },
 };
 
 static YEARS: [YearFact; 33] = [

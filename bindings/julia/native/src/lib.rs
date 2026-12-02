@@ -53,6 +53,7 @@ const REGION_IRKUTSK_OBLAST: u8 = Region::IrkutskOblast.code();
 const REGION_OMSK_OBLAST: u8 = Region::OmskOblast.code();
 const REGION_PENZA_OBLAST: u8 = Region::PenzaOblast.code();
 const REGION_SARATOV_OBLAST: u8 = Region::SaratovOblast.code();
+const REGION_TAMBOV_OBLAST: u8 = Region::TambovOblast.code();
 const FLAG_WEEKEND: u8 = holidays_ru::DayFlags::WEEKEND.bits();
 const FLAG_HOLIDAY: u8 = holidays_ru::DayFlags::HOLIDAY.bits();
 const FLAG_DAY_OFF: u8 = holidays_ru::DayFlags::DAY_OFF.bits();
@@ -157,6 +158,7 @@ julia_module! {
     const REGION_OMSK_OBLAST: u8 as _REGION_OMSK_OBLAST;
     const REGION_PENZA_OBLAST: u8 as _REGION_PENZA_OBLAST;
     const REGION_SARATOV_OBLAST: u8 as _REGION_SARATOV_OBLAST;
+    const REGION_TAMBOV_OBLAST: u8 as _REGION_TAMBOV_OBLAST;
 
     const VALUE_MASK: u64 as _VALUE_MASK;
     const OFFICIAL_BIT: u64 as _OFFICIAL_BIT;

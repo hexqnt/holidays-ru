@@ -109,8 +109,7 @@ mod generic {
 
     /// Возвращает [`DayFlags`] для указанной даты.
     ///
-    /// Если для года даты есть официальные данные, возвращается [`Resolved::Fact`].
-    /// Иначе — [`Resolved::Predict`] с алгоритмическим прогнозом.
+    /// Для дат с официальными данными возвращается [`Resolved::Fact`]. Для остальных дат возвращается [`Resolved::Predict`] с алгоритмическим прогнозом.
     ///
     /// # Пример
     ///
@@ -164,7 +163,7 @@ mod generic {
         flags::<C, _>(date).map(|r| r.map(DayFlags::is_working_day))
     }
 
-    /// Возвращает `true`, если день является федеральным нерабочим праздничным днём.
+    /// Возвращает `true`, если день является нерабочим праздничным днём выбранного календаря.
     #[inline]
     #[must_use]
     pub fn is_holiday<C: Calendar, D: CalendarDate>(date: D) -> Option<Resolved<bool>> {
@@ -313,7 +312,7 @@ pub fn is_working_day_ymd<C: Calendar>(year: i32, month: u8, day: u8) -> Option<
     flags_ymd::<C>(year, month, day).map(|r| r.map(DayFlags::is_working_day))
 }
 
-/// Возвращает `true`, если день является федеральным нерабочим праздничным днём.
+/// Возвращает `true`, если день является нерабочим праздничным днём выбранного календаря.
 ///
 /// `None` означает невалидную дату.
 #[inline]
@@ -506,8 +505,11 @@ mod tests {
         }
 
         let days_off = non_working_days_between_ymd::<Federal>(2027, 1, 1, 2028, 1, 1).unwrap();
-        assert!(days_off.is_fact());
-        assert_eq!(days_off.value(), 118);
+        assert_eq!(days_off, Resolved::Fact(118));
+        assert_eq!(
+            working_minutes_between_ymd::<Federal>(2027, 1, 1, 2028, 1, 1, WorkWeek::FortyHours),
+            Some(Resolved::Fact(1972 * 60)),
+        );
     }
 
     #[test]
@@ -644,7 +646,9 @@ mod tests {
 
         for result in [
             flags_with_region_ymd::<regions::Adygea>(2027, 5, 17).unwrap(),
+            flags_with_region_ymd::<regions::Adygea>(2027, 10, 4).unwrap(),
             flags_with_region_ymd::<regions::Bashkortostan>(2027, 5, 17).unwrap(),
+            flags_with_region_ymd::<regions::Tuva>(2027, 2, 8).unwrap(),
             flags_with_region_ymd::<regions::ZabaykalskyKrai>(2027, 2, 8).unwrap(),
         ] {
             assert!(result.is_fact());
@@ -673,6 +677,7 @@ mod tests {
             flags_ymd::<regions::PenzaOblast>(2027, 5, 11).unwrap(),
             flags_ymd::<regions::SaratovOblast>(2027, 5, 11).unwrap(),
             flags_ymd::<regions::StavropolKrai>(2027, 5, 11).unwrap(),
+            flags_with_region_ymd::<regions::TambovOblast>(2027, 5, 11).unwrap(),
         ] {
             assert!(result.is_fact());
             assert!(result.value().is_holiday());
@@ -689,6 +694,94 @@ mod tests {
         assert!(result.value().is_holiday());
         assert!(result.value().is_day_off());
         assert!(result.value().is_transferred());
+    }
+
+    #[test]
+    fn test_adygea_short_working_saturdays() {
+        type Adygea = FederalWithRegion<regions::Adygea>;
+
+        for (year, month, day) in [(2026, 4, 25), (2027, 10, 2)] {
+            assert_eq!(
+                flags_ymd::<Adygea>(year, month, day),
+                Some(Resolved::Fact(
+                    DayFlags::WEEKEND
+                        .with(DayFlags::WORKING_DAY)
+                        .with(DayFlags::SHORT_DAY)
+                        .with(DayFlags::TRANSFERRED),
+                )),
+            );
+        }
+        assert_eq!(
+            working_minutes_between_ymd::<Adygea>(2027, 10, 2, 2027, 10, 6, WorkWeek::FortyHours),
+            Some(Resolved::Fact(7 * 60)),
+        );
+        assert_eq!(
+            non_working_days_between_ymd::<Adygea>(2027, 1, 1, 2028, 1, 1),
+            Some(Resolved::Fact(122)),
+        );
+    }
+
+    #[test]
+    fn test_2026_regional_calendar_updates() {
+        for result in [
+            flags_with_region_ymd::<regions::Adygea>(2026, 4, 20),
+            flags_with_region_ymd::<regions::BelgorodOblast>(2026, 7, 13),
+            flags_with_region_ymd::<regions::Kalmykia>(2026, 6, 1),
+            flags_with_region_ymd::<regions::Kalmykia>(2026, 7, 6),
+        ] {
+            assert_eq!(
+                result,
+                Some(Resolved::Fact(
+                    DayFlags::DAY_OFF.with(DayFlags::TRANSFERRED)
+                )),
+            );
+        }
+
+        type Kalmykia = FederalWithRegion<regions::Kalmykia>;
+        assert_eq!(
+            is_short_day_ymd::<Kalmykia>(2026, 12, 2),
+            Some(Resolved::Fact(true))
+        );
+        assert_eq!(
+            is_holiday_ymd::<Kalmykia>(2026, 12, 3),
+            Some(Resolved::Fact(true))
+        );
+    }
+
+    #[test]
+    fn test_tambov_oblast_dates_in_law() {
+        for (year, month, day) in [(2028, 4, 25), (2053, 4, 22)] {
+            assert_eq!(
+                is_holiday_ymd::<regions::TambovOblast>(year, month, day),
+                Some(Resolved::Fact(true)),
+            );
+        }
+        assert_eq!(
+            flags_ymd::<regions::TambovOblast>(2054, 4, 1),
+            Some(Resolved::Predict(DayFlags::EMPTY)),
+        );
+
+        type Tambov = FederalWithRegion<regions::TambovOblast>;
+        assert_eq!(
+            is_short_day_ymd::<Tambov>(2027, 5, 10),
+            Some(Resolved::Fact(false))
+        );
+        assert_eq!(
+            working_minutes_between_ymd::<Tambov>(2028, 4, 24, 2028, 4, 26, WorkWeek::FortyHours),
+            Some(Resolved::Predict(7 * 60)),
+        );
+    }
+
+    #[test]
+    fn test_2027_tuva_partially_confirmed_calendar() {
+        let shagaa = flags_with_region_ymd::<regions::Tuva>(2027, 2, 7).unwrap();
+        assert!(shagaa.is_fact());
+        assert!(shagaa.value().is_holiday());
+        assert!(shagaa.value().is_day_off());
+        assert!(shagaa.value().is_transferred());
+
+        let naadym_period = flags_with_region_ymd::<regions::Tuva>(2027, 7, 23).unwrap();
+        assert!(naadym_period.is_predict());
     }
 
     #[test]

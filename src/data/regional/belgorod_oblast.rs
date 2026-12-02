@@ -85,13 +85,26 @@ pub(crate) const Y2026: YearFact = YearFact {
         // Закон Белгородской области от 30.04.2020 N 462: День Прохоровского поля - Третьего ратного поля России.
         Jul: [12],
     },
+    // Статья 1 Закона N 462: перенос с воскресенья 12 июля.
+    extra_days_off: months! { Jul: [13] },
+    working_days: months! {},
+    short_days: months! {},
+    transferred_days: months! { Jul: [12, 13] },
+};
+
+/// Региональный overlay-календарь: Белгородская область, 2027 год.
+pub(crate) const Y2027: YearFact = YearFact {
+    holidays: months! {
+        // Закон Белгородской области от 30.04.2020 N 462: День Прохоровского поля.
+        Jul: [12],
+    },
     extra_days_off: months! {},
     working_days: months! {},
     short_days: months! {},
     transferred_days: months! {},
 };
 
-static YEARS: [YearFact; 7] = [Y2020, Y2021, Y2022, Y2023, Y2024, Y2025, Y2026];
+static YEARS: [YearFact; 8] = [Y2020, Y2021, Y2022, Y2023, Y2024, Y2025, Y2026, Y2027];
 
 /// Прогноз регионального overlay-календаря по ежегодным фиксированным датам.
 static PREDICT: YearFact = YearFact {

@@ -12,7 +12,7 @@ export Adygea, AltaiRepublic, Bashkortostan, Buryatia, Dagestan, Ingushetia
 export KabardinoBalkaria, Kalmykia, KarachayCherkessia, Crimea, Mordovia
 export NorthOssetiaAlania, Tatarstan, Tuva, Chechnya, Chuvashia
 export ZabaykalskyKrai, KrasnodarKrai, StavropolKrai, BelgorodOblast
-export BryanskOblast, IrkutskOblast, OmskOblast, PenzaOblast, SaratovOblast
+export BryanskOblast, IrkutskOblast, OmskOblast, PenzaOblast, SaratovOblast, TambovOblast
 export day_info, is_day_off, is_holiday, is_official, is_predicted
 export is_short_day, is_transferred, is_weekend, is_working_day
 export non_working_days_between, working_hours_between, working_minutes_between
@@ -68,6 +68,7 @@ end
     OmskOblast = _REGION_OMSK_OBLAST
     PenzaOblast = _REGION_PENZA_OBLAST
     SaratovOblast = _REGION_SARATOV_OBLAST
+    TambovOblast = _REGION_TAMBOV_OBLAST
 end
 
 """Weekly working-hours norm."""

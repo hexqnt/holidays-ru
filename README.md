@@ -57,8 +57,7 @@ let flags = holidays_ru::flags_with_region_ymd::<Tatarstan>(2026, 11, 6)
 assert!(flags.is_day_off()); // Tatarstan Constitution Day
 ```
 
-The type-level [`FederalWithRegion`](https://docs.rs/holidays-ru/latest/holidays_ru/struct.FederalWithRegion.html)
-can be used when a full regional calendar is needed by generic and range APIs:
+The type-level [`FederalWithRegion`](https://docs.rs/holidays-ru/latest/holidays_ru/struct.FederalWithRegion.html) can be used when a full regional calendar is needed by generic and range APIs:
 
 ```rust
 use holidays_ru::{FederalWithRegion, WorkWeek, regions};
@@ -114,13 +113,9 @@ assert_eq!(minutes, 1972 * 60);
 
 ### Regional calendars (`regions::*`)
 
-Overlay calendars with non-working holidays specific to subjects of the Russian Federation
-(e.g. `Tatarstan`, `Bashkortostan`, `Crimea`). Each region has its own fact range
-and falls back to a fixed-date prediction outside it. Regional calendars must be
-combined with the federal calendar for a complete picture.
+Overlay calendars cover non-working holidays specific to subjects of the Russian Federation, such as `Tatarstan`, `Bashkortostan`, and `Crimea`. A region can have official data for full years or individual dates, with fixed-date predictions for dates outside that coverage. A combined calendar returns `Resolved::Fact` when both the federal and regional data for the date are official.
 
-Prediction is deterministic and conservative. It is not an official production calendar.
-Official transfers are defined by yearly government decrees and may differ from the prediction.
+Prediction is deterministic and conservative. It is not an official production calendar. Official transfers are defined by yearly government decrees and may differ from the prediction.
 
 ## Features
 
@@ -134,8 +129,7 @@ No features enabled — use `flags_ymd::<Federal>(year, month, day)`.
 
 ## Python bindings
 
-Python bindings live in a separate workspace package under
-[`bindings/python`](bindings/python), so Rust consumers do not build or link PyO3.
+Python bindings live in a separate workspace package under [`bindings/python`](bindings/python), so Rust consumers do not build or link PyO3.
 
 ```python
 from datetime import date
@@ -161,9 +155,7 @@ python -m ruff format --check .
 
 ## Julia bindings
 
-Julia bindings live in [`bindings/julia`](bindings/julia). Their `jlrs` native
-module is an isolated Cargo workspace, so Rust and Python builds do not require
-Julia or `libjulia`.
+Julia bindings live in [`bindings/julia`](bindings/julia). Their `jlrs` native module is an isolated Cargo workspace, so Rust and Python builds do not require Julia or `libjulia`.
 
 ```julia
 using Dates
@@ -176,5 +168,4 @@ info = day_info(calendar, Date(2026, 11, 6))
 @assert is_official(info)
 ```
 
-See [`bindings/julia/README.md`](bindings/julia/README.md) for native build and
-test commands.
+See [`bindings/julia/README.md`](bindings/julia/README.md) for native build and test commands.

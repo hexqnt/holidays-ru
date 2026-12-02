@@ -331,10 +331,23 @@ pub(crate) const Y2026: YearFact = YearFact {
     transferred_days: months! {},
 };
 
-static YEARS: [YearFact; 27] = [
+/// Региональный overlay-календарь: Чувашская Республика - Чувашия, 2027 год.
+pub(crate) const Y2027: YearFact = YearFact {
+    holidays: months! {
+        // Закон Чувашской Республики от 04.05.2000 N 4: День Республики.
+        Jun: [24],
+    },
+    extra_days_off: months! {},
+    working_days: months! {},
+    // Статья 95 ТК РФ: 23 июня предшествует Дню Республики.
+    short_days: months! { Jun: [23] },
+    transferred_days: months! {},
+};
+
+static YEARS: [YearFact; 28] = [
     Y2000, Y2001, Y2002, Y2003, Y2004, Y2005, Y2006, Y2007, Y2008, Y2009, Y2010, Y2011, Y2012,
     Y2013, Y2014, Y2015, Y2016, Y2017, Y2018, Y2019, Y2020, Y2021, Y2022, Y2023, Y2024, Y2025,
-    Y2026,
+    Y2026, Y2027,
 ];
 
 /// Прогноз регионального overlay-календаря по ежегодным фиксированным датам.

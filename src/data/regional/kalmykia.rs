@@ -290,13 +290,25 @@ pub(crate) const Y2026: YearFact = YearFact {
         May: [31],
         // Закон Республики Калмыкия от 10.07.2019 N 55-VI-З: День Республики Калмыкия.
         Jul: [5],
+        // Указ Главы Республики Калмыкия от 26.11.2026 N 259: Зул.
         // Закон Республики Калмыкия от 13.10.2004 N 156-III-З: День памяти жертв депортации калмыцкого народа.
-        Dec: [28],
+        Dec: [3, 28],
     },
-    extra_days_off: months! {},
+    // Статья 1 Закона N 156-III-З: переносы с воскресных праздников.
+    extra_days_off: months! {
+        Jun: [1],
+        Jul: [6],
+    },
     working_days: months! {},
-    short_days: months! {},
-    transferred_days: months! {},
+    short_days: months! {
+        Feb: [17],
+        Dec: [2],
+    },
+    transferred_days: months! {
+        May: [31],
+        Jun: [1],
+        Jul: [5, 6],
+    },
 };
 
 static YEARS: [YearFact; 22] = [

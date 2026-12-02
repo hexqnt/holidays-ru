@@ -152,6 +152,7 @@ define_regions! {
     OmskOblast = 23 => ("omsk_oblast", regions::OmskOblast),
     PenzaOblast = 24 => ("penza_oblast", regions::PenzaOblast),
     SaratovOblast = 25 => ("saratov_oblast", regions::SaratovOblast),
+    TambovOblast = 26 => ("tambov_oblast", regions::TambovOblast),
 }
 
 /// Ошибка разбора неизвестного строкового идентификатора региона.
