@@ -3,7 +3,7 @@ resolver = "3"
 
 [package]
 name = "holidays-ru-julia"
-version = "0.2.1"
+version = "0.2.4"
 edition = "2024"
 rust-version = "1.97"
 publish = false
@@ -16,7 +16,7 @@ name = "holidays_ru_julia"
 crate-type = ["cdylib"]
 
 [dependencies]
-holidays-ru = { path = "../../..", version = "0.2.1" }
+holidays-ru = { path = "../../..", version = "0.2.4" }
 holidays-ru-bindings-common = { path = "../../common" }
 jlrs = { version = "0.24.0", default-features = false, features = ["ccall"] }
 
